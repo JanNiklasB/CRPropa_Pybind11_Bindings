@@ -52,12 +52,12 @@ namespace crpropa_bindings{
 			return new Vector3Trampoline<T>(vec[0], vec[1], vec[2]);
 		}));
 		// functions:
-		cl.def("setX", &Vector3Trampoline<T>::setX);
-		cl.def("setY", &Vector3Trampoline<T>::setY);
-		cl.def("setZ", &Vector3Trampoline<T>::setZ);
-		cl.def("setXYZ", &Vector3Trampoline<T>::setXYZ);
-		cl.def("setR", &Vector3Trampoline<T>::setR);
-		cl.def("setRThetaPhi", &Vector3Trampoline<T>::setRThetaPhi);
+		cl.def("setX", &Vector3Trampoline<T>::setX, "X"_a);
+		cl.def("setY", &Vector3Trampoline<T>::setY, "Y"_a);
+		cl.def("setZ", &Vector3Trampoline<T>::setZ, "Z"_a);
+		cl.def("setXYZ", &Vector3Trampoline<T>::setXYZ, "X"_a, "Y"_a, "Z"_a);
+		cl.def("setR", &Vector3Trampoline<T>::setR, "R"_a);
+		cl.def("setRThetaPhi", &Vector3Trampoline<T>::setRThetaPhi, "R"_a, "Theta"_a, "Phi"_a);
 		cl.def("getX", &Vector3Trampoline<T>::getX);
 		cl.def("getY", &Vector3Trampoline<T>::getY);
 		cl.def("getZ", &Vector3Trampoline<T>::getZ);
@@ -68,20 +68,20 @@ namespace crpropa_bindings{
 		cl.def("getUnitVector", &Vector3Trampoline<T>::getUnitVector);
 		cl.def("getUnitVectorTheta", &Vector3Trampoline<T>::getUnitVectorTheta);
 		cl.def("getUnitVectorPhi", &Vector3Trampoline<T>::getUnitVectorPhi);
-		cl.def("getAngleTo", &Vector3Trampoline<T>::getAngleTo);
-		cl.def("isParallelTo", &Vector3Trampoline<T>::isParallelTo);
-		cl.def("getDistanceTo", &Vector3Trampoline<T>::getDistanceTo);
-		cl.def("getParallelTo", &Vector3Trampoline<T>::getParallelTo);
-		cl.def("getPerpendicularTo", &Vector3Trampoline<T>::getPerpendicularTo);
-		cl.def("getRotated", &Vector3Trampoline<T>::getRotated);
-		cl.def("clip", &Vector3Trampoline<T>::clip);
+		cl.def("getAngleTo", &Vector3Trampoline<T>::getAngleTo, "OtherVector"_a);
+		cl.def("isParallelTo", &Vector3Trampoline<T>::isParallelTo, "OtherVector"_a, "maxAngle"_a);
+		cl.def("getDistanceTo", &Vector3Trampoline<T>::getDistanceTo, "point"_a);
+		cl.def("getParallelTo", &Vector3Trampoline<T>::getParallelTo, "OtherVector"_a);
+		cl.def("getPerpendicularTo", &Vector3Trampoline<T>::getPerpendicularTo, "OtherVector"_a);
+		cl.def("getRotated", &Vector3Trampoline<T>::getRotated, "axis"_a, "angle"_a);
+		cl.def("clip", &Vector3Trampoline<T>::clip, "lower"_a, "upper"_a);
 		cl.def("abs", &Vector3Trampoline<T>::abs);
 		cl.def("floor", &Vector3Trampoline<T>::floor);
 		cl.def("ceil", &Vector3Trampoline<T>::ceil);
 		cl.def("min", &Vector3Trampoline<T>::min);
 		cl.def("max", &Vector3Trampoline<T>::max);
-		cl.def("dot", &Vector3Trampoline<T>::dot);
-		cl.def("cross", &Vector3Trampoline<T>::cross);
+		cl.def("dot", &Vector3Trampoline<T>::dot, "OtherVector"_a);
+		cl.def("cross", &Vector3Trampoline<T>::cross, "OtherVector"_a);
 		cl.def("getDescription", &Vector3Trampoline<T>::getDescription);
 		// python side functions:
 		cl.def("__str__", &Vector3Trampoline<T>::getDescription);

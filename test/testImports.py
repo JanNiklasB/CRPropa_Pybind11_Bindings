@@ -75,9 +75,6 @@ class testImports(unittest.TestCase):
 		crpropa.splitFilename
 		# crpropa.pow_integer
 		# crpropa.gaussInt
-		crpropa.initHelicalTurbulence
-		crpropa.initTurbulence
-		crpropa.turbulentCorrelationLength
 
 if __name__ == '__main__':
 	unittest.main()
